@@ -5,7 +5,7 @@ Plataforma web estudiantil diseñada para facilitar el seguimiento curricular y 
 ## Funcionalidades principales
 
 * **Malla Interactiva (Plan 2106):** Seguimiento visual por semestre (1° al 10°), desbloqueo automático de prerrequisitos, aprobación por semestre completo y avance en créditos SCT.
-* **Calculadora Semestral:** Cálculo automático de notas finales con redondeo USM, desglose por categorías/sub-ítems según programa de asignatura y cálculo de la nota necesaria para aprobar con 55.
+* **Calculadora Semestral:** Cálculo automático de notas finales, desglose por categorías/sub-ítems según programa de asignatura y cálculo de la nota necesaria para aprobar con 55.
 * **Notas y Promedios:** Registro histórico por semestre con cálculo ponderado por SCT del **PPS** (Promedio Ponderado Semestral) y **PGA** (Promedio General Acumulado).
 * **Repositorio Drive:** Acceso centralizado a enunciados y rúbricas de evaluaciones autorizados por docentes, junto con protocolos de aporte.
 
