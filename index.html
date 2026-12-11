@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal ELO - Malla, Calculadora y Repositorio USM</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Portal Ingeniería Civil Electrónica</h1>
+      <span class="subtitle">USM · Plataforma Académica</span>
+    </div>
+
+    <nav class="main-nav">
+      <button class="nav-tab active" data-tab="tab-malla">Malla Interactiva</button>
+      <button class="nav-tab" data-tab="tab-calculadora">Calculadora Semestral</button>
+      <button class="nav-tab" data-tab="tab-historial">Notas y Promedios</button>
+      <button class="nav-tab" data-tab="tab-repositorio">Repositorio Drive</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="btn-abrir-contribuir" class="btn-contribuir" title="Reportar errores o enviar sugerencias">
+        &#128172; Sugerencias
+      </button>
+
+      <div class="stats-panel">
+        <div class="stat-box">
+          <span class="stat-label">Créditos SCT</span>
+          <span class="stat-value" id="sct-aprobados">0 / 0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Aprobados</span>
+          <span class="stat-value" id="ramos-aprobados">0 / 0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">PGA</span>
+          <span class="stat-value highlight" id="pga-global">-</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Avance</span>
+          <span class="stat-value highlight" id="porcentaje-avance">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- APARTADO 1: MALLA INTERACTIVA -->
+  <section id="tab-malla" class="tab-content active">
+    <div class="toolbar">
+      <div class="instrucciones">
+        <button id="btn-sin-prereq" class="btn-sm btn-accent">Aprobar ramos sin prerreq.</button>
+        <button id="btn-reset" class="btn-sm btn-danger">Reiniciar avance</button>
+        <span class="sep">|</span>
+        <span>Clic en el ramo: <span class="pill pill-pendiente">Pendiente</span> &rarr; <span class="pill pill-cursando">Cursando</span> &rarr; <span class="pill pill-aprobado">Aprobado</span> · Usa <strong>✓ Sem</strong> para aprobar un semestre completo.</span>
+      </div>
+      <div id="leyenda-areas" class="leyenda"></div>
+    </div>
+
+    <main class="malla-wrapper">
+      <div id="malla-grid" class="malla-grid"></div>
+    </main>
+  </section>
+
+  <!-- APARTADO 2: CALCULADORA DE NOTAS SEMESTRALES -->
+  <section id="tab-calculadora" class="tab-content hidden">
+    <div class="container-modulo">
+      <div class="modulo-header">
+        <div>
+          <h2>Calculadora de Notas Semestrales</h2>
+          <p class="muted">Sincroniza tus ramos marcados como <strong>Cursando</strong>. Muestra el promedio y aporte de cada categoría, la nota necesaria para aprobar con 55 y permite registrar la nota final.</p>
+        </div>
+        <div class="calc-toolbar-actions">
+          <select id="select-agregar-ramo" class="select-input">
+            <option value="">+ Agregar asignatura a cursando...</option>
+          </select>
+          <button id="btn-cargar-cursando" class="btn-primary">Sincronizar "Cursando"</button>
+        </div>
+      </div>
+
+      <div class="resumen-semestral">
+        <div class="resumen-card">
+          <span>Ramos cursando</span>
+          <strong id="calc-total-ramos">0</strong>
+        </div>
+        <div class="resumen-card">
+          <span>Créditos SCT cursando</span>
+          <strong id="calc-total-sct">0 SCT</strong>
+        </div>
+        <div class="resumen-card">
+          <span>Promedio Ponderado Semestral (PPS)</span>
+          <strong id="calc-pps" class="highlight">0.0</strong>
+        </div>
+      </div>
+
+      <div id="lista-calculadoras" class="calculadoras-grid"></div>
+    </div>
+  </section>
+
+  <!-- APARTADO 3: HISTORIAL DE NOTAS Y PROMEDIOS POR SEMESTRE -->
+  <section id="tab-historial" class="tab-content hidden">
+    <div class="container-modulo">
+      <div class="modulo-header">
+        <div>
+          <h2>Registro de Notas por Ramo y Promedio Semestral</h2>
+          <p class="muted">Ingresa o edita la nota final (0 a 100) de tus ramos aprobados o cursados para calcular automáticamente el <strong>Promedio Ponderado Semestral (PPS)</strong> de cada semestre y tu <strong>PGA</strong>.</p>
+        </div>
+      </div>
+
+      <div class="resumen-semestral">
+        <div class="resumen-card">
+          <span>Ramos con nota registrada</span>
+          <strong id="hist-total-con-nota">0</strong>
+        </div>
+        <div class="resumen-card">
+          <span>SCT con nota registrada</span>
+          <strong id="hist-sct-con-nota">0 SCT</strong>
+        </div>
+        <div class="resumen-card">
+          <span>Promedio General Acumulado (PGA)</span>
+          <strong id="hist-pga" class="highlight">-</strong>
+        </div>
+      </div>
+
+      <div id="historial-semestres-grid" class="historial-grid"></div>
+    </div>
+  </section>
+
+  <!-- APARTADO 4: REPOSITORIO GOOGLE DRIVE -->
+  <section id="tab-repositorio" class="tab-content hidden">
+    <div class="container-modulo">
+      <div class="modulo-header">
+        <div>
+          <h2>Repositorio Académico — Google Drive</h2>
+          <p class="muted">Material de estudio recopilado con autorización docente para asignaturas de Ingeniería Civil Electrónica.</p>
+        </div>
+      </div>
+
+      <div id="repo-grid" class="repo-grid"></div>
+
+      <div class="repo-governance-grid">
+        <div class="gov-card">
+          <h3>Autorización y Aporte de Material</h3>
+          <p>
+            Todo el material publicado en este repositorio fue previamente consultado y autorizado por los profesores respectivos que dictaron cada curso en el semestre correspondiente.
+          </p>
+          <p>
+            Si deseas aportar material o carpetas de otras asignaturas para compartirlo con la comunidad, debes enviar un correo a
+            <a href="mailto:fvalenciag@usm.cl" class="mail-link">fvalenciag@usm.cl</a> adjuntando:
+          </p>
+          <ul class="gov-list">
+            <li>El enlace de la carpeta o archivos en Google Drive.</li>
+            <li>Copia (reenvío o captura íntegra) del correo de solicitud y de la aceptación explícita del profesor del ramo respectivo.</li>
+          </ul>
+          <p class="gov-note">
+            <strong>Alcance del material permitido:</strong> Únicamente enunciados y rúbricas de evaluación (certámenes, controles, tareas, talleres, etc.). No se publican pautas de corrección ni material de clases.
+          </p>
+        </div>
+
+        <div class="gov-card">
+          <div class="tpl-header">
+            <h3>Plantilla de Solicitud al Profesor</h3>
+            <button id="btn-copiar-plantilla" class="btn-sm btn-primary">Copiar Plantilla</button>
+          </div>
+          <p class="muted">Utiliza este formato al escribirle al docente de tu asignatura para solicitar autorización:</p>
+          <pre id="texto-plantilla-profe" class="tpl-box">Asunto: Solicitud de autorización para compartir enunciados y rúbricas de [SIGLA - Nombre de la Asignatura]
+
+Estimado/a Profesor/a [Apellido]:
+
+Junto con saludarle cordialmente, me dirijo a usted como estudiante de Ingeniería Civil Electrónica para solicitar su autorización con el fin de compartir, en un repositorio académico estudiantil sin fines de lucro, los enunciados y las rúbricas de evaluación (certámenes, controles, tareas y talleres) correspondientes a la asignatura [SIGLA - Nombre de la Asignatura] dictada durante el semestre [Año-Semestre].
+
+Aclaramos expresamente que esta solicitud contempla únicamente los enunciados y rúbricas de dichas evaluaciones, excluyendo en su totalidad las pautas de solución, apuntes o material de clases del curso.
+
+Agradeciendo de antemano su tiempo y disposición, quedo atento/a a su respuesta.
+
+Saludos cordiales,
+[Tu Nombre Completo]
+Ingeniería Civil Electrónica - USM</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL INFORMATIVO Y DE NOTA RÁPIDA (BOTÓN "?") -->
+  <div id="modal-ficha" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span id="ficha-sigla" class="modal-badge">SIGLA</span>
+          <h2 id="ficha-nombre">Nombre Asignatura</h2>
+        </div>
+        <button id="btn-cerrar-ficha" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-grid">
+          <div><strong>Semestre:</strong> <span id="ficha-semestre">-</span></div>
+          <div><strong>Créditos:</strong> <span id="ficha-sct">-</span></div>
+          <div><strong>Estado:</strong> <span id="ficha-estado">-</span></div>
+        </div>
+        <div class="prereq-box">
+          <strong>Prerrequisitos:</strong>
+          <p id="ficha-prereq">-</p>
+        </div>
+        <div class="regla-box">
+          <strong>Regla Oficial del Programa:</strong>
+          <p id="ficha-regla">-</p>
+        </div>
+        <div class="nota-rapida-box">
+          <label for="ficha-input-nota"><strong>Nota Final Registrada (0 - 100):</strong></label>
+          <div class="nota-rapida-controls">
+            <input type="text" inputmode="numeric" id="ficha-input-nota" placeholder="Ej: 65" />
+            <button id="btn-guardar-nota-ficha" class="btn-sm btn-primary">Guardar Nota</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SUGERENCIAS Y REPORTES -->
+  <div id="modal-contribuir" class="modal hidden">
+    <div class="modal-content modal-contribuir-box">
+      <div class="modal-contribuir-banner">
+        <div>
+          <h2>Sugerencias y Reportes</h2>
+          <p>Ayuda a mejorar el Portal de Ingeniería Civil Electrónica USM</p>
+        </div>
+        <button id="btn-cerrar-contribuir" class="btn-close-white">&times;</button>
+      </div>
+
+      <div class="modal-contribuir-body">
+        <p class="muted">Este proyecto estudiantil está en constante mejora. ¿En qué nos puedes ayudar?</p>
+
+        <div class="contrib-cards-list">
+          <div class="contrib-item-card">
+            <div class="contrib-item-left">
+              <span class="contrib-icon icon-red">&#9888;</span>
+              <div>
+                <strong>Reportar Errores</strong>
+                <p>¿Encontraste una ponderación desactualizada, prerrequisito incorrecto o fallo visual?</p>
+              </div>
+            </div>
+            <button type="button" class="btn-sm btn-contrib-red" data-tipo="Reporte de Error">Reportar Problema</button>
+          </div>
+
+          <div class="contrib-item-card">
+            <div class="contrib-item-left">
+              <span class="contrib-icon icon-yellow">&#128161;</span>
+              <div>
+                <strong>Sugerir Mejoras</strong>
+                <p>¿Tienes alguna idea para mejorar la calculadora, el historial o agregar una nueva función?</p>
+              </div>
+            </div>
+            <button type="button" class="btn-sm btn-contrib-yellow" data-tipo="Sugerencia de Mejora">Compartir Idea</button>
+          </div>
+        </div>
+
+        <form id="form-sugerencia" class="contrib-form">
+          <div class="contrib-form-row">
+            <div>
+              <label for="sug-tipo">Categoría</label>
+              <select id="sug-tipo" class="select-input">
+                <option value="Sugerencia de Mejora">Sugerencia de Mejora</option>
+                <option value="Reporte de Error">Reporte de Error</option>
+                <option value="Otro Comentario">Otro Comentario</option>
+              </select>
+            </div>
+            <div>
+              <label for="sug-ramo">Asignatura relacionada (opcional)</label>
+              <input type="text" id="sug-ramo" placeholder="Ej: ELO30625" />
+            </div>
+          </div>
+
+          <div>
+            <label for="sug-mensaje">Detalle de tu sugerencia o reporte</label>
+            <textarea id="sug-mensaje" rows="3" placeholder="Escribe aquí tu sugerencia, corrección o comentario sobre la plataforma..." required></textarea>
+          </div>
+
+          <div class="contrib-form-footer">
+            <span class="muted">Destino: <strong>fvalenciag@usm.cl</strong></span>
+            <div class="contrib-form-btns">
+              <button type="button" id="btn-copiar-sugerencia" class="btn-sm btn-outline">Copiar mensaje</button>
+              <button type="submit" class="btn-sm btn-success">Enviar por Correo &nearr;</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/calculadora.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
