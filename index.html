@@ -12,8 +12,8 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>Portal Ingeniería Civil Electrónica</h1>
-      <span class="subtitle">USM · Plataforma Académica</span>
+      <h1>Malla Interactiva Electrónica USM</h1>
+      <span class="subtitle">Herramienta Estudiantil Independiente · Malla Nueva</span>
     </div>
 
     <nav class="main-nav">
@@ -72,13 +72,39 @@
       <div class="modulo-header">
         <div>
           <h2>Calculadora de Notas Semestrales</h2>
-          <p class="muted">Sincroniza tus ramos marcados como <strong>Cursando</strong>. Muestra el promedio y aporte de cada categoría, la nota necesaria para aprobar con 55 y permite registrar la nota final.</p>
+          <p class="muted">Sincroniza tus ramos marcados como <strong>Cursando</strong> o agrega asignaturas adicionales. Muestra el promedio y aporte de cada categoría, la nota necesaria para aprobar con 55 y permite registrar la nota final.</p>
         </div>
         <div class="calc-toolbar-actions">
           <select id="select-agregar-ramo" class="select-input">
             <option value="">+ Agregar asignatura a cursando...</option>
           </select>
+          <button id="btn-toggle-ramo-extra" class="btn-outline">+ Ramo adicional</button>
           <button id="btn-cargar-cursando" class="btn-primary">Sincronizar "Cursando"</button>
+        </div>
+      </div>
+
+      <!-- FORMULARIO RÁPIDO PARA RAMO ADICIONAL (IDIOMAS, DEPORTES, ELECTIVOS) -->
+      <div id="form-ramo-extra-box" class="contrib-form hidden" style="margin-bottom: 1rem;">
+        <div class="contrib-form-row">
+          <div>
+            <label for="extra-ramo-sigla">Sigla / Código (opcional)</label>
+            <input type="text" id="extra-ramo-sigla" placeholder="Ej: HCW100 / ING1" maxlength="15" />
+          </div>
+          <div>
+            <label for="extra-ramo-nombre">Nombre del ramo adicional *</label>
+            <input type="text" id="extra-ramo-nombre" placeholder="Ej: Inglés II, Deportes, Electivo..." />
+          </div>
+          <div>
+            <label for="extra-ramo-sct">Créditos SCT *</label>
+            <input type="number" id="extra-ramo-sct" min="1" max="20" value="2" />
+          </div>
+        </div>
+        <div class="contrib-form-footer" style="margin-top: 0.6rem;">
+          <span class="muted">Se incluirá en el cálculo de tu PPS semestral y podrás editar sus evaluaciones.</span>
+          <div class="contrib-form-btns">
+            <button type="button" id="btn-cancelar-ramo-extra" class="btn-sm btn-outline">Cancelar</button>
+            <button type="button" id="btn-guardar-ramo-extra" class="btn-sm btn-success">Agregar a Calculadora</button>
+          </div>
         </div>
       </div>
 
@@ -136,7 +162,7 @@
       <div class="modulo-header">
         <div>
           <h2>Repositorio Académico — Google Drive</h2>
-          <p class="muted">Material de estudio recopilado con autorización docente para asignaturas de Ingeniería Civil Electrónica.</p>
+          <p class="muted">Material de estudio recopilado por estudiantes con autorización docente para asignaturas de Ingeniería Civil Electrónica (Malla Nueva).</p>
         </div>
       </div>
 
@@ -226,13 +252,13 @@ Ingeniería Civil Electrónica - USM</pre>
       <div class="modal-contribuir-banner">
         <div>
           <h2>Sugerencias y Reportes</h2>
-          <p>Ayuda a mejorar el Portal de Ingeniería Civil Electrónica USM</p>
+          <p>Proyecto estudiantil independiente · Ingeniería Civil Electrónica USM</p>
         </div>
         <button id="btn-cerrar-contribuir" class="btn-close-white">&times;</button>
       </div>
 
       <div class="modal-contribuir-body">
-        <p class="muted">Este proyecto estudiantil está en constante mejora. ¿En qué nos puedes ayudar?</p>
+        <p class="muted">Esta herramienta fue creada por estudiantes y no pertenece oficialmente a la institución. ¿En qué nos puedes ayudar?</p>
 
         <div class="contrib-cards-list">
           <div class="contrib-item-card">
