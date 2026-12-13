@@ -1,5 +1,6 @@
 const STORAGE_PROGRESO = "elo_usm_progreso_v11";
 const STORAGE_CALCULADORAS = "elo_usm_calculadoras_v11";
+const STORAGE_RAMOS_EXTRA = "elo_usm_ramos_extra_v11";
 
 const RAMOS_REPOSITORIO_DRIVE = ["ELO20125", "ELO20325", "ELO20425"];
 
@@ -24,6 +25,7 @@ const AREAS_INFO = {
 let asignaturas = [];
 let progreso = {};
 let calculadoras = {};
+let ramosExtra = [];
 let siglaModalActual = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -44,15 +46,18 @@ function cargarLocalStorage() {
   try {
     progreso = JSON.parse(localStorage.getItem(STORAGE_PROGRESO)) || {};
     calculadoras = JSON.parse(localStorage.getItem(STORAGE_CALCULADORAS)) || {};
+    ramosExtra = JSON.parse(localStorage.getItem(STORAGE_RAMOS_EXTRA)) || [];
   } catch {
     progreso = {};
     calculadoras = {};
+    ramosExtra = [];
   }
 }
 
 function guardarTodo() {
   localStorage.setItem(STORAGE_PROGRESO, JSON.stringify(progreso));
   localStorage.setItem(STORAGE_CALCULADORAS, JSON.stringify(calculadoras));
+  localStorage.setItem(STORAGE_RAMOS_EXTRA, JSON.stringify(ramosExtra));
 }
 
 async function cargarMalla() {
@@ -299,6 +304,15 @@ function actualizarEstadisticas() {
       sctConNota += r.sct;
     }
   });
+
+  // Incluir ramos adicionales que tengan nota final registrada
+  ramosExtra.forEach((extra) => {
+    if (extra.notaFinal !== null && extra.notaFinal !== undefined && extra.sct > 0) {
+      sumaPonderada += extra.notaFinal * extra.sct;
+      sctConNota += extra.sct;
+    }
+  });
+
   const pga = sctConNota > 0 ? (sumaPonderada / sctConNota).toFixed(1) : "-";
 
   document.getElementById("sct-aprobados").textContent = `${sctAprobados} / ${totalSCT}`;
@@ -347,6 +361,67 @@ function inicializarModuloCalculadora() {
     sincronizarCalculadorasConCursando();
     renderCalculadoras();
   });
+
+  // Eventos para Ramo Adicional
+  const btnToggleExtra = document.getElementById("btn-toggle-ramo-extra");
+  const boxExtra = document.getElementById("form-ramo-extra-box");
+  const btnCancelarExtra = document.getElementById("btn-cancelar-ramo-extra");
+  const btnGuardarExtra = document.getElementById("btn-guardar-ramo-extra");
+
+  if (btnToggleExtra && boxExtra) {
+    btnToggleExtra.addEventListener("click", () => {
+      boxExtra.classList.toggle("hidden");
+      if (!boxExtra.classList.contains("hidden")) {
+        document.getElementById("extra-ramo-nombre").focus();
+      }
+    });
+  }
+
+  if (btnCancelarExtra && boxExtra) {
+    btnCancelarExtra.addEventListener("click", () => {
+      boxExtra.classList.add("hidden");
+    });
+  }
+
+  if (btnGuardarExtra) {
+    btnGuardarExtra.addEventListener("click", () => {
+      const siglaInp = document.getElementById("extra-ramo-sigla").value.trim().toUpperCase();
+      const nombreInp = document.getElementById("extra-ramo-nombre").value.trim();
+      const sctInp = parseInt(document.getElementById("extra-ramo-sct").value, 10);
+
+      if (!nombreInp) {
+        alert("Ingresa el nombre del ramo adicional (ej. Inglés II, Deportes).");
+        return;
+      }
+      if (isNaN(sctInp) || sctInp < 1 || sctInp > 20) {
+        alert("Ingresa una cantidad válida de créditos SCT (entre 1 y 20).");
+        return;
+      }
+
+      const nuevoExtra = {
+        id: "EXTRA_" + Date.now(),
+        sigla: siglaInp || "EXTRA",
+        nombre: nombreInp,
+        sct: sctInp,
+        cursando: true,
+        notaFinal: null,
+        items: [
+          { nombre: "Certámenes / Pruebas", peso: 60, cantidad: 2, notas: "", subitems: [] },
+          { nombre: "Evaluaciones / Tareas", peso: 40, cantidad: 3, notas: "", subitems: [] }
+        ]
+      };
+
+      ramosExtra.push(nuevoExtra);
+      guardarTodo();
+
+      document.getElementById("extra-ramo-sigla").value = "";
+      document.getElementById("extra-ramo-nombre").value = "";
+      document.getElementById("extra-ramo-sct").value = "2";
+      boxExtra.classList.add("hidden");
+
+      renderCalculadoras();
+    });
+  }
 }
 
 function agregarRamoACalculadora(sigla) {
@@ -367,12 +442,13 @@ function renderCalculadoras() {
   const siglasActivas = Object.keys(calculadoras).filter(
     (sigla) => progreso[sigla]?.estado === "cursando"
   );
+  const extrasActivos = ramosExtra.filter((ex) => ex.cursando !== false);
 
-  if (siglasActivas.length === 0) {
+  if (siglasActivas.length === 0 && extrasActivos.length === 0) {
     cont.innerHTML = `
       <div class="empty-state">
         <p>No tienes ramos marcados como <strong>Cursando</strong> en este momento.</p>
-        <p class="muted">Haz clic en tus ramos actuales en la <strong>Malla Interactiva</strong> (color amarillo) para que aparezcan aquí automáticamente.</p>
+        <p class="muted">Haz clic en tus ramos actuales en la <strong>Malla Interactiva</strong> (color amarillo) o usa <strong>+ Ramo adicional</strong> para agregar idiomas o electivos.</p>
       </div>
     `;
     actualizarResumenSemestral([]);
@@ -382,6 +458,7 @@ function renderCalculadoras() {
   cont.innerHTML = "";
   const resultadosResumen = [];
 
+  // 1. Renderizar ramos oficiales de la malla en estado "cursando"
   siglasActivas.forEach((sigla) => {
     const ramo = asignaturas.find((a) => a.sigla === sigla);
     if (!ramo) return;
@@ -390,282 +467,351 @@ function renderCalculadoras() {
     const evalRes = evaluarRamoFlexible(items);
     resultadosResumen.push({ ramo, evalRes });
 
-    const resumenPendientesTxt = evalRes.pendientesDetalle
-      .map((p) => `${p.faltantes} en ${p.nombre}`)
-      .join(", ");
-
-    const card = document.createElement("div");
-    card.className = "calc-card";
-    card.innerHTML = `
-      <div class="calc-card-header">
-        <div>
-          <span class="modal-badge">${ramo.sigla}</span>
-          <span class="calc-sct">${ramo.sct} SCT</span>
-          <h3>${ramo.nombre}</h3>
-        </div>
-        <div class="calc-header-btns">
-          <button class="btn-sm btn-outline btn-restaurar-tpl" title="Restaurar ponderaciones oficiales">Restaurar Regla</button>
-          <button class="btn-sm btn-danger btn-quitar-calc" title="Quitar de cursando">&times;</button>
-        </div>
-      </div>
-
-      <p class="calc-regla-ref"><strong>Ref. Oficial:</strong> ${ramo.regla}</p>
-
-      <div class="calc-items-list">
-        ${items
-          .map((it, idx) => {
-            const det = evalRes.detallesItems[idx];
-            const subitems = Array.isArray(it.subitems) ? it.subitems : [];
-            const tieneSub = subitems.length > 0;
-            const cantVal = it.cantidad || 1;
-
-            return `
-              <div class="calc-cat-block" data-idx="${idx}">
-                <div class="calc-row">
-                  <input type="text" class="inp-item-nombre" value="${it.nombre}" placeholder="Nombre categoría" />
-                  <div class="peso-wrapper">
-                    <input type="text" inputmode="decimal" class="inp-item-peso" value="${it.peso}" title="Ponderación % de esta categoría" />
-                    <span>%</span>
-                  </div>
-                  ${
-                    tieneSub
-                      ? `<div class="cat-prom-badge" style="grid-column: span 2;">
-                           Prom: <strong>${det.promedioCategoria !== null ? det.promedioCategoria.toFixed(1) : "-"}</strong>
-                         </div>`
-                      : `<div class="cant-wrapper" title="Cantidad total de evaluaciones en esta categoría">
-                           <span>Cant:</span>
-                           <input type="number" min="1" max="20" class="inp-item-cant" value="${cantVal}" />
-                         </div>
-                         <input type="text" class="inp-item-notas" value="${it.notas}" placeholder="60, 55" />`
-                  }
-                  <button class="btn-sub-toggle btn-add-sub" title="Agregar sub-evaluación con peso propio">+Sub</button>
-                  <button class="btn-del-row" title="Eliminar categoría">&times;</button>
-                </div>
-
-                ${
-                  det.excesoNotas > 0
-                    ? `<div class="sub-warn">Límite de Cant (${det.notasTotales}): se ignoraron las últimas ${det.excesoNotas} nota(s). Si hay más evaluaciones, sube Cant.</div>`
-                    : ""
-                }
-
-                <div class="cat-resumen-linea">
-                  <span>
-                    Evaluadas: <strong>${det.notasIngresadas}/${det.notasTotales}</strong> ·
-                    Promedio ítem: <strong>${det.promedioCategoria !== null ? det.promedioCategoria.toFixed(2) : "Sin notas"}</strong>
-                  </span>
-                  <span>Aporte acumulado: <strong>${det.aporteReal.toFixed(2)}</strong> / ${det.pesoMaximo} pts</span>
-                </div>
-
-                ${
-                  tieneSub
-                    ? `<div class="subitems-box">
-                        ${subitems
-                          .map(
-                            (sub, sIdx) => `
-                          <div class="sub-row" data-sidx="${sIdx}">
-                            <span class="sub-arrow">&#8627;</span>
-                            <input type="text" class="inp-sub-nombre" value="${sub.nombre}" placeholder="Sub-evaluación" />
-                            <div class="peso-wrapper">
-                              <input type="text" inputmode="decimal" class="inp-sub-peso" value="${sub.peso}" title="Peso % dentro de ${it.nombre}" />
-                              <span>%</span>
-                            </div>
-                            <input type="text" inputmode="decimal" class="inp-sub-nota" value="${sub.nota}" placeholder="Nota" />
-                            <button class="btn-del-sub" title="Eliminar sub-ítem">&times;</button>
-                          </div>
-                        `
-                          )
-                          .join("")}
-                        ${
-                          Math.abs(det.sumaSubPesos - 100) > 0.05
-                            ? `<div class="sub-warn">Suma interna de ${it.nombre}: ${det.sumaSubPesos}% (debe sumar 100%)</div>`
-                            : ""
-                        }
-                      </div>`
-                    : ""
-                }
-              </div>
-            `;
-          })
-          .join("")}
-      </div>
-
-      <div class="calc-row-add">
-        <button class="btn-sm btn-outline btn-add-item">+ Agregar categoría</button>
-        <span class="peso-total ${Math.abs(evalRes.sumaPesos - 100) > 0.05 ? "peso-warn" : ""}">
-          Suma ponderaciones: ${evalRes.sumaPesos}%
-        </span>
-      </div>
-
-      <div class="simulador-55-box">
-        ${
-          evalRes.pesoRestante > 0.01
-            ? evalRes.notaNecesaria !== null
-              ? `<strong>Simulador para aprobar con 55 (meta 54.5):</strong> Necesitas promediar <strong>${evalRes.notaNecesaria}</strong> en ${
-                  evalRes.totalFaltantes === 1
-                    ? `la <strong>1 evaluación restante</strong>`
-                    : `las <strong>${evalRes.totalFaltantes} evaluaciones restantes</strong>`
-                } (${evalRes.pesoRestante}% pendiente: ${resumenPendientesTxt}).`
-              : `<strong>¡Ya tienes asegurado el 55!</strong> Incluso con un 0 en las ${evalRes.totalFaltantes} evaluaciones restantes (${evalRes.pesoRestante}%) apruebas.`
-            : evalRes.aprobado
-            ? `<strong>100% evaluado:</strong> Ramo aprobado con nota final <strong>${evalRes.nfRedondeada}</strong>.`
-            : `<strong>100% evaluado bajo 55 (${evalRes.nfRedondeada}):</strong> Revisa si tienes derecho a Certamen Global según la regla del ramo.`
-        }
-      </div>
-
-      <div class="calc-card-footer ${evalRes.aprobado ? "status-ok" : "status-reprobado"}">
-        <div>
-          <div>Nota Acumulada: <strong>${evalRes.nfExacta}</strong> &rarr; Nota Final: <strong class="nf-big">${evalRes.nfRedondeada}</strong></div>
-          <small>${
-            evalRes.aprobado
-              ? "Cumple nota mínima (>= 55) para aprobar."
-              : "Nota menor a 55: no se puede marcar como aprobado."
-          }</small>
-        </div>
-        ${
-          evalRes.aprobado
-            ? `<button class="btn-success btn-guardar-nf">Aprobar con NF ${evalRes.nfRedondeada}</button>`
-            : `<button class="btn-danger btn-guardar-reprobado" title="Guarda la nota < 55 y deja el ramo pendiente/reprobado">Registrar NF ${evalRes.nfRedondeada} (&lt; 55)</button>`
-        }
-      </div>
-    `;
-
-    card.querySelectorAll(".calc-cat-block").forEach((block) => {
-      const idx = parseInt(block.getAttribute("data-idx"));
-
-      block.querySelector(".inp-item-nombre").addEventListener("input", (e) => {
-        calculadoras[sigla][idx].nombre = e.target.value;
-        guardarTodo();
-      });
-
-      block.querySelector(".inp-item-peso").addEventListener("change", (e) => {
-        calculadoras[sigla][idx].peso = parsePorcentaje(e.target.value);
+    const card = construirTarjetaCalculadora({
+      ramo,
+      items,
+      evalRes,
+      esExtra: false,
+      onUpdateItems: () => {
         guardarTodo();
         renderCalculadoras();
-      });
-
-      const inpCant = block.querySelector(".inp-item-cant");
-      if (inpCant) {
-        inpCant.addEventListener("change", (e) => {
-          const nuevaCant = Math.max(1, parseInt(e.target.value, 10) || 1);
-          calculadoras[sigla][idx].cantidad = nuevaCant;
-
-          const notasActuales = parseNotas(calculadoras[sigla][idx].notas);
-          if (notasActuales.length > nuevaCant) {
-            calculadoras[sigla][idx].notas = notasActuales.slice(0, nuevaCant).join(", ");
-          }
-          guardarTodo();
-          renderCalculadoras();
-        });
-      }
-
-      const inpNotas = block.querySelector(".inp-item-notas");
-      if (inpNotas) {
-        inpNotas.addEventListener("change", (e) => {
-          const maxCant = Math.max(1, parseInt(calculadoras[sigla][idx].cantidad, 10) || 1);
-          const notasArr = parseNotas(e.target.value);
-          if (notasArr.length > maxCant) {
-            alert(`Esta categoría tiene Cant = ${maxCant}. Solo se tomarán las primeras ${maxCant} notas (si hay más evaluaciones, aumenta Cant primero).`);
-            calculadoras[sigla][idx].notas = notasArr.slice(0, maxCant).join(", ");
-          } else {
-            calculadoras[sigla][idx].notas = e.target.value;
-          }
-          guardarTodo();
-          renderCalculadoras();
-        });
-      }
-
-      block.querySelector(".btn-add-sub").addEventListener("click", () => {
-        if (!Array.isArray(calculadoras[sigla][idx].subitems)) {
-          calculadoras[sigla][idx].subitems = [];
-        }
-        calculadoras[sigla][idx].subitems.push({
-          nombre: `Eval ${calculadoras[sigla][idx].subitems.length + 1}`,
-          peso: 0,
-          cantidad: 1,
-          nota: ""
-        });
+      },
+      onSaveOnly: () => {
+        guardarTodo();
+      },
+      onRestaurar: () => {
+        calculadoras[sigla] = obtenerPlantillaInicial(sigla);
         guardarTodo();
         renderCalculadoras();
-      });
-
-      block.querySelector(".btn-del-row").addEventListener("click", () => {
-        calculadoras[sigla].splice(idx, 1);
+      },
+      onQuitar: () => {
+        progreso[sigla] = { estado: "pendiente", nota: null };
+        delete calculadoras[sigla];
         guardarTodo();
+        renderMalla();
         renderCalculadoras();
-      });
-
-      block.querySelectorAll(".sub-row").forEach((sRow) => {
-        const sIdx = parseInt(sRow.getAttribute("data-sidx"));
-        sRow.querySelector(".inp-sub-nombre").addEventListener("input", (e) => {
-          calculadoras[sigla][idx].subitems[sIdx].nombre = e.target.value;
-          guardarTodo();
-        });
-        sRow.querySelector(".inp-sub-peso").addEventListener("change", (e) => {
-          calculadoras[sigla][idx].subitems[sIdx].peso = parsePorcentaje(e.target.value);
-          guardarTodo();
-          renderCalculadoras();
-        });
-        sRow.querySelector(".inp-sub-nota").addEventListener("change", (e) => {
-          calculadoras[sigla][idx].subitems[sIdx].nota = e.target.value;
-          guardarTodo();
-          renderCalculadoras();
-        });
-        sRow.querySelector(".btn-del-sub").addEventListener("click", () => {
-          calculadoras[sigla][idx].subitems.splice(sIdx, 1);
-          guardarTodo();
-          renderCalculadoras();
-        });
-      });
-    });
-
-    card.querySelector(".btn-add-item").addEventListener("click", () => {
-      calculadoras[sigla].push({ nombre: "Evaluación Extra", peso: 0, cantidad: 1, notas: "", subitems: [] });
-      guardarTodo();
-      renderCalculadoras();
-    });
-
-    card.querySelector(".btn-restaurar-tpl").addEventListener("click", () => {
-      calculadoras[sigla] = obtenerPlantillaInicial(sigla);
-      guardarTodo();
-      renderCalculadoras();
-    });
-
-    card.querySelector(".btn-quitar-calc").addEventListener("click", () => {
-      progreso[sigla] = { estado: "pendiente", nota: null };
-      delete calculadoras[sigla];
-      guardarTodo();
-      renderMalla();
-      renderCalculadoras();
-    });
-
-    const btnAprobar = card.querySelector(".btn-guardar-nf");
-    if (btnAprobar) {
-      btnAprobar.addEventListener("click", () => {
-        progreso[sigla] = { estado: "aprobado", nota: evalRes.nfRedondeada };
+      },
+      onRegistrarNF: (nf, aprobado) => {
+        progreso[sigla] = {
+          estado: aprobado ? "aprobado" : "pendiente",
+          nota: nf
+        };
         delete calculadoras[sigla];
         guardarTodo();
         renderMalla();
         actualizarEstadisticas();
         renderCalculadoras();
-      });
-    }
+      }
+    });
 
-    const btnReprobar = card.querySelector(".btn-guardar-reprobado");
-    if (btnReprobar) {
-      btnReprobar.addEventListener("click", () => {
-        progreso[sigla] = { estado: "pendiente", nota: evalRes.nfRedondeada };
-        delete calculadoras[sigla];
+    cont.appendChild(card);
+  });
+
+  // 2. Renderizar ramos adicionales (idiomas, deportes, electivos, etc.)
+  extrasActivos.forEach((extra) => {
+    const evalRes = evaluarRamoFlexible(extra.items);
+    const ramoObj = {
+      sigla: extra.sigla,
+      nombre: extra.nombre,
+      sct: extra.sct,
+      regla: "Asignatura adicional personalizada (se incluye en tu PPS semestral)."
+    };
+    resultadosResumen.push({ ramo: ramoObj, evalRes });
+
+    const card = construirTarjetaCalculadora({
+      ramo: ramoObj,
+      items: extra.items,
+      evalRes,
+      esExtra: true,
+      onUpdateItems: () => {
         guardarTodo();
-        renderMalla();
+        renderCalculadoras();
+      },
+      onSaveOnly: () => {
+        guardarTodo();
+      },
+      onRestaurar: () => {
+        extra.items = [
+          { nombre: "Certámenes / Pruebas", peso: 60, cantidad: 2, notas: "", subitems: [] },
+          { nombre: "Evaluaciones / Tareas", peso: 40, cantidad: 3, notas: "", subitems: [] }
+        ];
+        guardarTodo();
+        renderCalculadoras();
+      },
+      onQuitar: () => {
+        ramosExtra = ramosExtra.filter((item) => item.id !== extra.id);
+        guardarTodo();
         actualizarEstadisticas();
         renderCalculadoras();
-      });
-    }
+        renderHistorialNotas();
+      },
+      onRegistrarNF: (nf) => {
+        extra.notaFinal = nf;
+        extra.cursando = false;
+        guardarTodo();
+        actualizarEstadisticas();
+        renderCalculadoras();
+        renderHistorialNotas();
+      }
+    });
 
     cont.appendChild(card);
   });
 
   actualizarResumenSemestral(resultadosResumen);
+}
+
+function construirTarjetaCalculadora({
+  ramo,
+  items,
+  evalRes,
+  esExtra,
+  onUpdateItems,
+  onSaveOnly,
+  onRestaurar,
+  onQuitar,
+  onRegistrarNF
+}) {
+  const resumenPendientesTxt = evalRes.pendientesDetalle
+    .map((p) => `${p.faltantes} en ${p.nombre}`)
+    .join(", ");
+
+  const card = document.createElement("div");
+  card.className = "calc-card";
+  card.innerHTML = `
+    <div class="calc-card-header">
+      <div>
+        <span class="modal-badge">${ramo.sigla}</span>
+        <span class="calc-sct">${ramo.sct} SCT</span>
+        ${esExtra ? `<span class="pill pill-cursando" style="margin-left:4px;">Adicional</span>` : ""}
+        <h3>${ramo.nombre}</h3>
+      </div>
+      <div class="calc-header-btns">
+        <button class="btn-sm btn-outline btn-restaurar-tpl" title="Restaurar ponderaciones">${esExtra ? "Restaurar" : "Restaurar Regla"}</button>
+        <button class="btn-sm btn-danger btn-quitar-calc" title="${esExtra ? "Eliminar ramo adicional" : "Quitar de cursando"}">&times;</button>
+      </div>
+    </div>
+
+    <p class="calc-regla-ref"><strong>${esExtra ? "Nota:" : "Ref. Oficial:"}</strong> ${ramo.regla}</p>
+
+    <div class="calc-items-list">
+      ${items
+        .map((it, idx) => {
+          const det = evalRes.detallesItems[idx];
+          const subitems = Array.isArray(it.subitems) ? it.subitems : [];
+          const tieneSub = subitems.length > 0;
+          const cantVal = it.cantidad || 1;
+
+          return `
+            <div class="calc-cat-block" data-idx="${idx}">
+              <div class="calc-row">
+                <input type="text" class="inp-item-nombre" value="${it.nombre}" placeholder="Nombre categoría" />
+                <div class="peso-wrapper">
+                  <input type="text" inputmode="decimal" class="inp-item-peso" value="${it.peso}" title="Ponderación % de esta categoría" />
+                  <span>%</span>
+                </div>
+                ${
+                  tieneSub
+                    ? `<div class="cat-prom-badge" style="grid-column: span 2;">
+                         Prom: <strong>${det.promedioCategoria !== null ? det.promedioCategoria.toFixed(1) : "-"}</strong>
+                       </div>`
+                    : `<div class="cant-wrapper" title="Cantidad total de evaluaciones en esta categoría">
+                         <span>Cant:</span>
+                         <input type="number" min="1" max="20" class="inp-item-cant" value="${cantVal}" />
+                       </div>
+                       <input type="text" class="inp-item-notas" value="${it.notas}" placeholder="60, 55" />`
+                }
+                <button class="btn-sub-toggle btn-add-sub" title="Agregar sub-evaluación con peso propio">+Sub</button>
+                <button class="btn-del-row" title="Eliminar categoría">&times;</button>
+              </div>
+
+              ${
+                det.excesoNotas > 0
+                  ? `<div class="sub-warn">Límite de Cant (${det.notasTotales}): se ignoraron las últimas ${det.excesoNotas} nota(s). Si hay más evaluaciones, sube Cant.</div>`
+                  : ""
+              }
+
+              <div class="cat-resumen-linea">
+                <span>
+                  Evaluadas: <strong>${det.notasIngresadas}/${det.notasTotales}</strong> ·
+                  Promedio ítem: <strong>${det.promedioCategoria !== null ? det.promedioCategoria.toFixed(2) : "Sin notas"}</strong>
+                </span>
+                <span>Aporte acumulado: <strong>${det.aporteReal.toFixed(2)}</strong> / ${det.pesoMaximo} pts</span>
+              </div>
+
+              ${
+                tieneSub
+                  ? `<div class="subitems-box">
+                      ${subitems
+                        .map(
+                          (sub, sIdx) => `
+                        <div class="sub-row" data-sidx="${sIdx}">
+                          <span class="sub-arrow">&#8627;</span>
+                          <input type="text" class="inp-sub-nombre" value="${sub.nombre}" placeholder="Sub-evaluación" />
+                          <div class="peso-wrapper">
+                            <input type="text" inputmode="decimal" class="inp-sub-peso" value="${sub.peso}" title="Peso % dentro de ${it.nombre}" />
+                            <span>%</span>
+                          </div>
+                          <input type="text" inputmode="decimal" class="inp-sub-nota" value="${sub.nota}" placeholder="Nota" />
+                          <button class="btn-del-sub" title="Eliminar sub-ítem">&times;</button>
+                        </div>
+                      `
+                        )
+                        .join("")}
+                      ${
+                        Math.abs(det.sumaSubPesos - 100) > 0.05
+                          ? `<div class="sub-warn">Suma interna de ${it.nombre}: ${det.sumaSubPesos}% (debe sumar 100%)</div>`
+                          : ""
+                      }
+                    </div>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+
+    <div class="calc-row-add">
+      <button class="btn-sm btn-outline btn-add-item">+ Agregar categoría</button>
+      <span class="peso-total ${Math.abs(evalRes.sumaPesos - 100) > 0.05 ? "peso-warn" : ""}">
+        Suma ponderaciones: ${evalRes.sumaPesos}%
+      </span>
+    </div>
+
+    <div class="simulador-55-box">
+      ${
+        evalRes.pesoRestante > 0.01
+          ? evalRes.notaNecesaria !== null
+            ? `<strong>Simulador para aprobar con 55 (meta 54.5):</strong> Necesitas promediar <strong>${evalRes.notaNecesaria}</strong> en ${
+                evalRes.totalFaltantes === 1
+                  ? `la <strong>1 evaluación restante</strong>`
+                  : `las <strong>${evalRes.totalFaltantes} evaluaciones restantes</strong>`
+              } (${evalRes.pesoRestante}% pendiente: ${resumenPendientesTxt}).`
+            : `<strong>¡Ya tienes asegurado el 55!</strong> Incluso con un 0 en las ${evalRes.totalFaltantes} evaluaciones restantes (${evalRes.pesoRestante}%) apruebas.`
+          : evalRes.aprobado
+          ? `<strong>100% evaluado:</strong> Ramo aprobado con nota final <strong>${evalRes.nfRedondeada}</strong>.`
+          : `<strong>100% evaluado bajo 55 (${evalRes.nfRedondeada}):</strong> Revisa si tienes derecho a Certamen Global según la regla del ramo.`
+      }
+    </div>
+
+    <div class="calc-card-footer ${evalRes.aprobado ? "status-ok" : "status-reprobado"}">
+      <div>
+        <div>Nota Acumulada: <strong>${evalRes.nfExacta}</strong> &rarr; Nota Final: <strong class="nf-big">${evalRes.nfRedondeada}</strong></div>
+        <small>${
+          evalRes.aprobado
+            ? "Cumple nota mínima (>= 55) para aprobar."
+            : "Nota menor a 55: no se puede marcar como aprobado."
+        }</small>
+      </div>
+      ${
+        evalRes.aprobado
+          ? `<button class="btn-success btn-guardar-nf">Aprobar con NF ${evalRes.nfRedondeada}</button>`
+          : `<button class="btn-danger btn-guardar-reprobado" title="Guarda la nota < 55">Registrar NF ${evalRes.nfRedondeada} (&lt; 55)</button>`
+      }
+    </div>
+  `;
+
+  card.querySelectorAll(".calc-cat-block").forEach((block) => {
+    const idx = parseInt(block.getAttribute("data-idx"));
+
+    block.querySelector(".inp-item-nombre").addEventListener("input", (e) => {
+      items[idx].nombre = e.target.value;
+      onSaveOnly();
+    });
+
+    block.querySelector(".inp-item-peso").addEventListener("change", (e) => {
+      items[idx].peso = parsePorcentaje(e.target.value);
+      onUpdateItems();
+    });
+
+    const inpCant = block.querySelector(".inp-item-cant");
+    if (inpCant) {
+      inpCant.addEventListener("change", (e) => {
+        const nuevaCant = Math.max(1, parseInt(e.target.value, 10) || 1);
+        items[idx].cantidad = nuevaCant;
+
+        const notasActuales = parseNotas(items[idx].notas);
+        if (notasActuales.length > nuevaCant) {
+          items[idx].notas = notasActuales.slice(0, nuevaCant).join(", ");
+        }
+        onUpdateItems();
+      });
+    }
+
+    const inpNotas = block.querySelector(".inp-item-notas");
+    if (inpNotas) {
+      inpNotas.addEventListener("change", (e) => {
+        const maxCant = Math.max(1, parseInt(items[idx].cantidad, 10) || 1);
+        const notasArr = parseNotas(e.target.value);
+        if (notasArr.length > maxCant) {
+          alert(`Esta categoría tiene Cant = ${maxCant}. Solo se tomarán las primeras ${maxCant} notas (si hay más evaluaciones, aumenta Cant primero).`);
+          items[idx].notas = notasArr.slice(0, maxCant).join(", ");
+        } else {
+          items[idx].notas = e.target.value;
+        }
+        onUpdateItems();
+      });
+    }
+
+    block.querySelector(".btn-add-sub").addEventListener("click", () => {
+      if (!Array.isArray(items[idx].subitems)) {
+        items[idx].subitems = [];
+      }
+      items[idx].subitems.push({
+        nombre: `Eval ${items[idx].subitems.length + 1}`,
+        peso: 0,
+        cantidad: 1,
+        nota: ""
+      });
+      onUpdateItems();
+    });
+
+    block.querySelector(".btn-del-row").addEventListener("click", () => {
+      items.splice(idx, 1);
+      onUpdateItems();
+    });
+
+    block.querySelectorAll(".sub-row").forEach((sRow) => {
+      const sIdx = parseInt(sRow.getAttribute("data-sidx"));
+      sRow.querySelector(".inp-sub-nombre").addEventListener("input", (e) => {
+        items[idx].subitems[sIdx].nombre = e.target.value;
+        onSaveOnly();
+      });
+      sRow.querySelector(".inp-sub-peso").addEventListener("change", (e) => {
+        items[idx].subitems[sIdx].peso = parsePorcentaje(e.target.value);
+        onUpdateItems();
+      });
+      sRow.querySelector(".inp-sub-nota").addEventListener("change", (e) => {
+        items[idx].subitems[sIdx].nota = e.target.value;
+        onUpdateItems();
+      });
+      sRow.querySelector(".btn-del-sub").addEventListener("click", () => {
+        items[idx].subitems.splice(sIdx, 1);
+        onUpdateItems();
+      });
+    });
+  });
+
+  card.querySelector(".btn-add-item").addEventListener("click", () => {
+    items.push({ nombre: "Evaluación Extra", peso: 0, cantidad: 1, notas: "", subitems: [] });
+    onUpdateItems();
+  });
+
+  card.querySelector(".btn-restaurar-tpl").addEventListener("click", onRestaurar);
+  card.querySelector(".btn-quitar-calc").addEventListener("click", onQuitar);
+
+  const btnAprobar = card.querySelector(".btn-guardar-nf");
+  if (btnAprobar) {
+    btnAprobar.addEventListener("click", () => onRegistrarNF(evalRes.nfRedondeada, true));
+  }
+
+  const btnReprobar = card.querySelector(".btn-guardar-reprobado");
+  if (btnReprobar) {
+    btnReprobar.addEventListener("click", () => onRegistrarNF(evalRes.nfRedondeada, false));
+  }
+
+  return card;
 }
 
 function actualizarResumenSemestral(resultados) {
@@ -779,6 +925,83 @@ function renderHistorialNotas() {
     cont.appendChild(card);
   }
 
+  // Tarjeta adicional si el usuario ha agregado ramos extra (idiomas, electivos, etc.)
+  if (ramosExtra.length > 0) {
+    let sumaExtra = 0;
+    let sctExtraConNota = 0;
+
+    ramosExtra.forEach((ex) => {
+      if (ex.notaFinal !== null && ex.notaFinal !== undefined && ex.sct > 0) {
+        sumaExtra += ex.notaFinal * ex.sct;
+        sctExtraConNota += ex.sct;
+        sumaGlobal += ex.notaFinal * ex.sct;
+        sctConNotaGlobal += ex.sct;
+        totalConNota++;
+      }
+    });
+
+    const promExtra = sctExtraConNota > 0 ? (sumaExtra / sctExtraConNota).toFixed(1) : "-";
+    const extraCard = document.createElement("div");
+    extraCard.className = "hist-sem-card";
+    extraCard.innerHTML = `
+      <div class="hist-sem-header">
+        <div>
+          <h3>Asignaturas Adicionales</h3>
+          <span class="muted">Idiomas, deportes o electivos libres (${ramosExtra.length})</span>
+        </div>
+        <div class="hist-pps-badge">
+          <span>Promedio Extra</span>
+          <strong>${promExtra}</strong>
+        </div>
+      </div>
+      <div class="hist-ramos-list">
+        ${ramosExtra
+          .map((ex) => {
+            const notaVal = ex.notaFinal !== null && ex.notaFinal !== undefined ? ex.notaFinal : "";
+            const est = ex.cursando ? "cursando" : ex.notaFinal >= 55 ? "aprobado" : "pendiente";
+            return `
+              <div class="hist-ramo-row">
+                <div class="hist-ramo-info">
+                  <span class="hist-sigla">${ex.sigla}</span>
+                  <span class="hist-nombre" title="${ex.nombre}">${ex.nombre}</span>
+                </div>
+                <span class="hist-sct">${ex.sct} SCT</span>
+                <span class="hist-estado-tag est-${est}">${est}</span>
+                <input type="text" inputmode="numeric" class="inp-extra-nota" data-id="${ex.id}" value="${notaVal}" placeholder="-" title="Nota final (0-100)" />
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+
+    extraCard.querySelectorAll(".inp-extra-nota").forEach((inp) => {
+      inp.addEventListener("change", (e) => {
+        const id = e.target.getAttribute("data-id");
+        const targetExtra = ramosExtra.find((item) => item.id === id);
+        if (!targetExtra) return;
+
+        const val = e.target.value.trim();
+        if (val === "") {
+          targetExtra.notaFinal = null;
+        } else {
+          const num = parseInt(val, 10);
+          if (!isNaN(num) && num >= 0 && num <= 100) {
+            targetExtra.notaFinal = num;
+            targetExtra.cursando = false;
+          } else {
+            alert("Ingresa una nota entera entre 0 y 100.");
+          }
+        }
+        guardarTodo();
+        actualizarEstadisticas();
+        renderHistorialNotas();
+      });
+    });
+
+    cont.appendChild(extraCard);
+  }
+
   const pga = sctConNotaGlobal > 0 ? (sumaGlobal / sctConNotaGlobal).toFixed(1) : "-";
   document.getElementById("hist-total-con-nota").textContent = totalConNota;
   document.getElementById("hist-sct-con-nota").textContent = `${sctConNotaGlobal} SCT`;
@@ -840,6 +1063,7 @@ function configurarEventosGlobales() {
         progreso[r.sigla] = { estado: "pendiente", nota: null };
       });
       calculadoras = {};
+      ramosExtra = [];
       guardarTodo();
       renderMalla();
       actualizarEstadisticas();
@@ -941,7 +1165,7 @@ function configurarEventosGlobales() {
       if (!mensaje) return;
 
       const asunto = `[Portal ELO USM] ${tipo}${ramo ? " - " + ramo : ""}`;
-      const cuerpo = `Tipo: ${tipo}\nAsignatura: ${ramo || "General"}\n\nDetalle:\n${mensaje}\n\nEnviado desde Portal Ingeniería Civil Electrónica USM`;
+      const cuerpo = `Tipo: ${tipo}\nAsignatura: ${ramo || "General"}\n\nDetalle:\n${mensaje}\n\nEnviado desde Malla Interactiva Electrónica USM`;
       window.location.href = `mailto:fvalenciag@usm.cl?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
     });
   }
