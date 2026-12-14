@@ -287,7 +287,7 @@
       "sct": 4,
       "area": "electronica",
       "prerrequisitos": ["ELO30625"],
-      "regla": "Certámenes (40%, Req >= 40) + Controles (30%) + Tareas (30%). Nota mínima: 55."
+      "regla": "Certámenes (40%, Req >= 40) + Controles (30%) + Tareas (30%). Nota mínima de aprobación: 55."
     },
     {
       "sigla": "ELO31125",
@@ -542,5 +542,4 @@
       "regla": "Certámenes (40%, Req >= 55) + Presentaciones Proyecto (60%, Req >= 55)."
     }
   ]
-}
 }
