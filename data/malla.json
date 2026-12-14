@@ -1,555 +1,437 @@
 {
-  "carrera": "Ingeniería Civil Electrónica",
-  "institucion": "Universidad Técnica Federico Santa María (USM)",
+  "carrera": "Ingeniería Civil Electrónica - USM (Malla Nueva)",
   "asignaturas": [
     {
-      "sigla": "HXW006",
-      "nombre": "Comunicación Efectiva en Español Inglés I",
+      "sigla": "MAT00125",
+      "nombre": "Cálculo en una Variable",
       "semestre": 1,
-      "sct": 3,
-      "area": "transversal",
+      "sct": 8,
+      "area": "matematica",
       "prerrequisitos": [],
-      "regla": "100% Evaluaciones continuas según syllabus (Nota mínima aprobación >= 55)."
+      "regla": "Evaluaciones según programa oficial del Departamento de Matemática (Certámenes + Controles/Talleres). Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "EFI200",
-      "nombre": "Educación Física I",
+      "sigla": "MAT01125",
+      "nombre": "Álgebra y Geometría",
       "semestre": 1,
-      "sct": 2,
-      "area": "transversal",
+      "sct": 8,
+      "area": "matematica",
       "prerrequisitos": [],
-      "regla": "100% Asistencia y evaluaciones prácticas (Aprobación >= 55)."
+      "regla": "Evaluaciones según programa oficial del Departamento de Matemática (Certámenes + Controles). Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "FIS100",
+      "sigla": "FIS10025",
       "nombre": "Introducción a la Física",
       "semestre": 1,
       "sct": 6,
       "area": "fisica",
       "prerrequisitos": [],
-      "regla": "75% Cátedra (75% Certámenes + 25% Controles) + 25% Laboratorio (30% Controles + 70% Informes). Req: PS >= 55 y NL >= 55."
+      "regla": "Certámenes + Laboratorios / Controles según programa oficial del Departamento de Física. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "INF129",
-      "nombre": "Introducción a la Programación",
+      "sigla": "IWG10125",
+      "nombre": "Introducción a la Ingeniería",
       "semestre": 1,
-      "sct": 7,
-      "area": "informatica",
-      "prerrequisitos": [],
-      "regla": "60% Certámenes + 20% Controles + 10% Tareas + 10% Trabajo de Investigación. Req: Promedio Certámenes >= 50 y Tareas >= 50."
-    },
-    {
-      "sigla": "MAT070",
-      "nombre": "Introducción al Cálculo",
-      "semestre": 1,
-      "sct": 6,
-      "area": "matematica",
-      "prerrequisitos": [],
-      "regla": "75% Certámenes (3) + 25% Controles (4). Req: Promedio Certámenes >= 50 y NF >= 55."
-    },
-    {
-      "sigla": "MAT060",
-      "nombre": "Álgebra y Geometría",
-      "semestre": 1,
-      "sct": 6,
-      "area": "matematica",
-      "prerrequisitos": [],
-      "regla": "75% Certámenes (3) + 25% Controles (4). Req: Promedio Certámenes >= 50 y NF >= 55."
-    },
-
-    {
-      "sigla": "HXW007",
-      "nombre": "Comunicación Efectiva en Español Inglés II",
-      "semestre": 2,
-      "sct": 3,
+      "sct": 4,
       "area": "transversal",
-      "prerrequisitos": ["HXW006"],
-      "regla": "100% Evaluaciones continuas según syllabus (Nota mínima aprobación >= 55)."
+      "prerrequisitos": [],
+      "regla": "Talleres, proyectos grupales e informes según programa oficial. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "MAT071",
-      "nombre": "Cálculo en una Variable",
-      "semestre": 2,
-      "sct": 6,
-      "area": "matematica",
-      "prerrequisitos": ["MAT070", "MAT060"],
-      "regla": "75% Certámenes + 25% Controles. Req: Promedio Certámenes >= 50 y NF >= 55."
-    },
-    {
-      "sigla": "EFI201",
-      "nombre": "Educación Física II",
-      "semestre": 2,
+      "sigla": "EFI10025",
+      "nombre": "Educación Física I",
+      "semestre": 1,
       "sct": 2,
       "area": "transversal",
-      "prerrequisitos": ["EFI200"],
-      "regla": "100% Asistencia y evaluaciones prácticas (Aprobación >= 55)."
-    },
-    {
-      "sigla": "FIS11125",
-      "nombre": "Física General Mecánica",
-      "semestre": 2,
-      "sct": 6,
-      "area": "fisica",
-      "prerrequisitos": ["FIS100", "MAT070"],
-      "regla": "75% Cátedra (75% Certámenes + 25% Controles) + 25% Laboratorio. Req: PS >= 55 y NL >= 55."
-    },
-    {
-      "sigla": "IWG400",
-      "nombre": "Proyecto Inicial",
-      "semestre": 2,
-      "sct": 7,
-      "area": "gestion",
       "prerrequisitos": [],
-      "regla": "20% Presentaciones + 20% Tareas + 20% Informes + 40% Proyectos. Req: Promedio Proyectos >= 55 y NF >= 55."
+      "regla": "Asistencia y evaluaciones prácticas según DEFIDER. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "MAT061",
-      "nombre": "Álgebra Lineal",
-      "semestre": 2,
-      "sct": 6,
-      "area": "matematica",
-      "prerrequisitos": ["MAT060"],
-      "regla": "75% Certámenes + 25% Controles. Req: Promedio Certámenes >= 50 y NF >= 55."
-    },
-
-    {
-      "sigla": "HMN70625",
-      "nombre": "Análisis Crítico de Texto",
-      "semestre": 3,
-      "sct": 3,
+      "sigla": "ING10125",
+      "nombre": "Inglés I",
+      "semestre": 1,
+      "sct": 2,
       "area": "transversal",
-      "prerrequisitos": ["HXW007"],
-      "regla": "100% Evaluaciones continuas según syllabus (Nota mínima >= 55)."
+      "prerrequisitos": [],
+      "regla": "Evaluaciones continuas, pruebas y participación según programa de Inglés. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "MAT00225",
       "nombre": "Cálculo en Varias Variables",
-      "semestre": 3,
+      "semestre": 2,
+      "sct": 8,
+      "area": "matematica",
+      "prerrequisitos": ["MAT00125", "MAT01125"],
+      "regla": "Certámenes + Controles/Talleres según programa oficial del Departamento de Matemática. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "MAT01225",
+      "nombre": "Álgebra Lineal",
+      "semestre": 2,
       "sct": 6,
       "area": "matematica",
-      "prerrequisitos": ["MAT071", "MAT061"],
-      "regla": "75% Certámenes + 25% Controles. Req: Promedio Certámenes >= 50 y NF >= 55."
+      "prerrequisitos": ["MAT01125"],
+      "regla": "Certámenes + Controles según programa oficial del Departamento de Matemática. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "FIS11125",
+      "nombre": "Mecánica",
+      "semestre": 2,
+      "sct": 8,
+      "area": "fisica",
+      "prerrequisitos": ["FIS10025", "MAT00125"],
+      "regla": "Certámenes + Laboratorios y Controles según Departamento de Física. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "IWI13125",
+      "nombre": "Programación",
+      "semestre": 2,
+      "sct": 6,
+      "area": "informatica",
+      "prerrequisitos": [],
+      "regla": "Certámenes + Tareas/Controles de programación según programa oficial. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "EFI10125",
+      "nombre": "Educación Física II",
+      "semestre": 2,
+      "sct": 2,
+      "area": "transversal",
+      "prerrequisitos": ["EFI10025"],
+      "regla": "Asistencia y evaluaciones prácticas según DEFIDER. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "MAT03325",
       "nombre": "Ecuaciones Diferenciales",
       "semestre": 3,
-      "sct": 5,
+      "sct": 6,
       "area": "matematica",
-      "prerrequisitos": ["MAT071", "MAT061"],
-      "regla": "75% Certámenes + 25% Controles. Req: Promedio Certámenes >= 50 y NF >= 55."
+      "prerrequisitos": ["MAT00225", "MAT01225"],
+      "regla": "Certámenes + Controles según programa oficial del Departamento de Matemática. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "FIS12125",
       "nombre": "Electricidad y Magnetismo",
       "semestre": 3,
-      "sct": 6,
+      "sct": 8,
       "area": "fisica",
-      "prerrequisitos": ["FIS11125", "MAT071"],
-      "regla": "75% Cátedra (75% Certámenes + 25% Controles) + 25% Laboratorio. Req: PS >= 55 y NL >= 55."
-    },
-    {
-      "sigla": "ELO20225",
-      "nombre": "Programación Procedural y Orientada a Objetos",
-      "semestre": 3,
-      "sct": 5,
-      "area": "informatica",
-      "prerrequisitos": ["INF129"],
-      "regla": "40% Tareas + 20% Controles + 40% Certamen Global. Req: Tareas >= 55 y NF >= 55."
-    },
-    {
-      "sigla": "ELO20125",
-      "nombre": "Teoría de Redes Eléctricas",
-      "semestre": 3,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["FIS11125", "MAT071", "MAT061"],
-      "regla": "75% Certámenes + 25% Controles. (Sin nota mínima en certámenes, NF >= 55)."
-    },
-
-    {
-      "sigla": "MAT71225",
-      "nombre": "Análisis Numérico",
-      "semestre": 4,
-      "sct": 5,
-      "area": "matematica",
-      "prerrequisitos": ["MAT00225", "MAT03325", "INF129"],
-      "regla": "60% Certámenes + 40% Controles de Laboratorio. Req: Ambos promedios >= 55."
+      "prerrequisitos": ["FIS11125", "MAT00225"],
+      "regla": "Certámenes + Laboratorios y Controles según Departamento de Física. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "FIS13125",
       "nombre": "Calor y Ondas",
-      "semestre": 4,
+      "semestre": 3,
       "sct": 6,
       "area": "fisica",
-      "prerrequisitos": ["FIS11125", "MAT071"],
-      "regla": "75% Cátedra + 25% Laboratorio. Req: PS >= 55 y NL >= 55."
+      "prerrequisitos": ["FIS11125", "MAT00225"],
+      "regla": "Certámenes + Laboratorios y Controles según Departamento de Física. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "HMN70725",
-      "nombre": "Comunicación Efectiva en Español Inglés III",
-      "semestre": 4,
-      "sct": 3,
+      "sigla": "ELO10125",
+      "nombre": "Taller de Introducción a la Electrónica",
+      "semestre": 3,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["IWG10125", "IWI13125"],
+      "regla": "Evaluación basada en proyectos prácticos de laboratorio, informes y presentaciones. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ING10225",
+      "nombre": "Inglés II",
+      "semestre": 3,
+      "sct": 4,
       "area": "transversal",
-      "prerrequisitos": ["HMN70625"],
-      "regla": "100% Evaluaciones continuas según syllabus (Nota mínima >= 55)."
+      "prerrequisitos": ["ING10125"],
+      "regla": "Evaluaciones continuas, pruebas y participación según programa de Inglés. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO20125",
+      "nombre": "Teoría de Redes Eléctricas",
+      "semestre": 4,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["FIS12125", "MAT03325"],
+      "regla": "3 Certámenes (25% c/u) + Controles/Tareas (25%). Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO20225",
+      "nombre": "Diseño Electrónico Discreto",
+      "semestre": 4,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["ELO10125", "FIS12125"],
+      "regla": "Certámenes + Laboratorios y Proyecto de diseño discreto. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "ELO20325",
-      "nombre": "Diseño Electrónico con Circuitos Discretos",
-      "semestre": 4,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO20125", "FIS12125"],
-      "regla": "40% Certámenes + 30% Controles + 30% Tareas. (Sin nota mínima individual, NF >= 55)."
-    },
-    {
-      "sigla": "MAT70725",
-      "nombre": "Probabilidad y Estadística",
+      "nombre": "Señales y Sistemas Continuos",
       "semestre": 4,
       "sct": 6,
-      "area": "matematica",
-      "prerrequisitos": ["MAT00225"],
-      "regla": "75% Pruebas Escritas + 15% Controles + 10% Laboratorios (30% Asist + 35% CL1 + 35% CL2). Req: Todas las pruebas >= 40."
+      "area": "electronica",
+      "prerrequisitos": ["MAT03325"],
+      "regla": "Certámenes + Tareas/Controles de simulación. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "ELO20425",
-      "nombre": "Señales y Sistemas Dinámicos de Tiempo Continuo",
+      "nombre": "Programación Orientada a Objetos",
       "semestre": 4,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO20125", "MAT03325"],
-      "regla": "50% Certámenes + 30% Talleres + 20% Controles. Req: Promedio Certámenes NC >= 55."
+      "sct": 6,
+      "area": "informatica",
+      "prerrequisitos": ["IWI13125"],
+      "regla": "Certámenes + Tareas de programación y Proyecto semestral. Nota mínima de aprobación: 55."
     },
-
     {
-      "sigla": "ELO30625",
-      "nombre": "Análisis de Sistemas Lineales de Tiempo Discreto",
+      "sigla": "MAT00425",
+      "nombre": "Análisis y Probabilidades",
+      "semestre": 4,
+      "sct": 6,
+      "area": "matematica",
+      "prerrequisitos": ["MAT00225", "MAT01225"],
+      "regla": "Certámenes + Controles según Departamento de Matemática. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO20525",
+      "nombre": "Análisis de Sistemas Lineales",
       "semestre": 5,
-      "sct": 5,
+      "sct": 6,
       "area": "electronica",
-      "prerrequisitos": ["ELO20425"],
-      "regla": "50% Certámenes + 30% Talleres + 20% Controles. Req: Promedio Certámenes NC >= 55."
+      "prerrequisitos": ["ELO20325", "MAT00425"],
+      "regla": "Certámenes + Tareas/Controles según programa oficial de Electrónica. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "HMN70925",
-      "nombre": "Comunicación Efectiva en Español Inglés IV",
-      "semestre": 5,
-      "sct": 3,
-      "area": "transversal",
-      "prerrequisitos": ["HMN70725"],
-      "regla": "100% Evaluaciones continuas según syllabus (Nota mínima >= 55)."
-    },
-    {
-      "sigla": "ELO30825",
+      "sigla": "ELO20625",
       "nombre": "Diseño de Sistemas Digitales",
       "semestre": 5,
-      "sct": 5,
+      "sct": 6,
       "area": "electronica",
-      "prerrequisitos": ["ELO20325"],
-      "regla": "27% Unidad 1 + 28% Unidad 2 + 25% Unidad 3 + 20% Unidad 4 (Cada unidad: 90% Certamen + 10% Tarea)."
+      "prerrequisitos": ["ELO20425", "ELO20225"],
+      "regla": "Certámenes + Laboratorios HDL/FPGA y Proyecto digital. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO20725",
+      "nombre": "Diseño de Circuitos Integrados",
+      "semestre": 5,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["ELO20225", "ELO20325"],
+      "regla": "Certámenes + Laboratorios de simulación y diseño analógico/integrado. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO20825",
+      "nombre": "Electromagnetismo Aplicado",
+      "semestre": 5,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["ELO20125", "FIS12125", "MAT00225", "FIS13125", "MAT03325"],
+      "regla": "Certámenes + Tareas/Laboratorios de ondas y líneas de transmisión. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO20925",
+      "nombre": "Laboratorio de Circuitos Electrónicos",
+      "semestre": 5,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["ELO20225", "ELO20125"],
+      "regla": "Experiencias prácticas de laboratorio, informes previos y finales. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO30125",
+      "nombre": "Sistemas de Control Automático",
+      "semestre": 6,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["ELO20525"],
+      "regla": "Certámenes + Laboratorios de control y simulación. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO30225",
+      "nombre": "Arquitectura de Computadores",
+      "semestre": 6,
+      "sct": 6,
+      "area": "informatica",
+      "prerrequisitos": ["ELO20625"],
+      "regla": "Certámenes + Laboratorios de sistemas embebidos y arquitectura. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO30325",
+      "nombre": "Fundamentos de Telecomunicaciones",
+      "semestre": 6,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["ELO20525", "ELO20825"],
+      "regla": "Certámenes + Laboratorios de modulación y comunicaciones. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO30425",
+      "nombre": "Conversión Electromecánica de la Energía",
+      "semestre": 6,
+      "sct": 6,
+      "area": "electronica",
+      "prerrequisitos": ["ELO20125", "ELO20825"],
+      "regla": "Certámenes + Laboratorios de máquinas eléctricas y potencia. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "IWN17025",
+      "nombre": "Economía",
+      "semestre": 6,
+      "sct": 6,
+      "area": "gestion",
+      "prerrequisitos": ["MAT00225"],
+      "regla": "Certámenes + Controles según Departamento de Industrias. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "ELO30525",
-      "nombre": "Diseño Electrónico con Circuitos Integrados",
-      "semestre": 5,
-      "sct": 5,
+      "nombre": "Procesamiento Digital de Señales",
+      "semestre": 7,
+      "sct": 6,
       "area": "electronica",
-      "prerrequisitos": ["ELO20325"],
-      "regla": "40% Certámenes + 10% Controles + 50% Informes. (Sin nota mínima individual, NF >= 55)."
+      "prerrequisitos": ["ELO20525"],
+      "regla": "Certámenes + Tareas de procesamiento digital y filtros. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO30926",
-      "nombre": "Electromagnetismo Aplicado",
-      "semestre": 5,
-      "sct": 5,
+      "sigla": "ELO30625",
+      "nombre": "Electrónica de Potencia",
+      "semestre": 7,
+      "sct": 6,
       "area": "electronica",
-      "prerrequisitos": ["FIS12125", "MAT00225", "MAT03325"],
-      "regla": "60% Certámenes + 40% Tareas. (Sin nota mínima individual, NF >= 55)."
+      "prerrequisitos": ["ELO20725", "ELO30425"],
+      "regla": "Certámenes + Laboratorios de convertidores estáticos. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "ELO30725",
-      "nombre": "Laboratorio de Circuitos Electrónicos",
-      "semestre": 5,
-      "sct": 7,
-      "area": "electronica",
-      "prerrequisitos": ["ELO20325"],
-      "regla": "NF = 40% Certámenes (2) + 10% Controles (5) + 50% Informes (5). Req: ELO20325 o ELO20125 aprobado y NF >= 55."
-    },
-
-    {
-      "sigla": "ELO31325",
-      "nombre": "Arquitectura de Computadores",
-      "semestre": 6,
-      "sct": 5,
+      "nombre": "Redes de Computadores",
+      "semestre": 7,
+      "sct": 6,
       "area": "informatica",
-      "prerrequisitos": ["ELO30825"],
-      "regla": "55% Controles + 45% Certamen Global (Con Global recuperativo). NF >= 55."
+      "prerrequisitos": ["ELO30225", "ELO30325"],
+      "regla": "Certámenes + Laboratorios de protocolos y redes. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO31225",
-      "nombre": "Control Automático",
-      "semestre": 6,
-      "sct": 5,
+      "sigla": "ELO30825",
+      "nombre": "Taller de Diseño Electrónico",
+      "semestre": 7,
+      "sct": 6,
       "area": "electronica",
-      "prerrequisitos": ["ELO20425"],
-      "regla": "40% Certámenes + 30% Controles + 30% Tareas. Req: Promedio Certámenes >= 40."
+      "prerrequisitos": ["ELO20625", "ELO20725", "ELO20925"],
+      "regla": "Desarrollo de proyecto integrador de hardware/software, hitos e informes. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "IWN26125",
+      "nombre": "Administración y Gestión",
+      "semestre": 7,
+      "sct": 6,
+      "area": "gestion",
+      "prerrequisitos": ["IWN17025"],
+      "regla": "Certámenes + Casos y trabajos grupales según Departamento de Industrias. Nota mínima de aprobación: 55."
     },
     {
       "sigla": "ELO31125",
-      "nombre": "Diseño de Circuitos de Electrónica de Potencia",
-      "semestre": 6,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO30525"],
-      "regla": "40% Informes + 40% Exposiciones + 20% Controles. (Sin nota mínima individual, NF >= 55)."
+      "nombre": "Electivo de Especialidad I",
+      "semestre": 8,
+      "sct": 6,
+      "area": "especialidad",
+      "prerrequisitos": ["ELO30125", "ELO30325"],
+      "regla": "Evaluación según programa del electivo de especialidad seleccionado. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO31425",
-      "nombre": "Laboratorio de Sistemas Digitales",
-      "semestre": 6,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO30825"],
-      "regla": "55% Controles + 45% Certamen Global. NF >= 55."
+      "sigla": "ELO31225",
+      "nombre": "Electivo de Especialidad II",
+      "semestre": 8,
+      "sct": 6,
+      "area": "especialidad",
+      "prerrequisitos": ["ELO30225", "ELO30525"],
+      "regla": "Evaluación según programa del electivo de especialidad seleccionado. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO71525",
-      "nombre": "Principios de Comunicaciones",
-      "semestre": 6,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO30625", "MAT70725"],
-      "regla": "80% Certámenes + 20% Tareas. (Sin nota mínima individual, NF >= 55)."
-    },
-    {
-      "sigla": "ELO31026",
-      "nombre": "Procesamiento Digital de Señales con Aplicaciones",
-      "semestre": 6,
-      "sct": 0,
-      "area": "electronica",
-      "prerrequisitos": ["ELO30625"],
-      "regla": "Programa en actualización en SIGA (0 SCT asignados actualmente)."
-    },
-
-    {
-      "sigla": "ICS70325",
-      "nombre": "Administración y Sostenibilidad Organizacional",
-      "semestre": 7,
-      "sct": 4,
+      "sigla": "ELO31325",
+      "nombre": "Formulación y Evaluación de Proyectos",
+      "semestre": 8,
+      "sct": 6,
       "area": "gestion",
-      "prerrequisitos": [],
-      "regla": "50% Certámenes + 25% Controles + 25% Tareas. NF >= 55."
+      "prerrequisitos": ["IWN26125"],
+      "regla": "Proyecto de evaluación técnica y económica, entregas parciales y defensa. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO41826",
-      "nombre": "Análisis de Sistemas de Conversión de Energía",
-      "semestre": 7,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO30926", "ELO31125"],
-      "regla": "18% Quices + 42% Experiencias Evaluadas + 40% Certámenes. Req: Promedio Certámenes >= 40."
-    },
-    {
-      "sigla": "IND73225",
-      "nombre": "Ingeniería Económica",
-      "semestre": 7,
-      "sct": 4,
-      "area": "gestion",
-      "prerrequisitos": ["MAT071"],
-      "regla": "70% Certámenes + 30% Tareas. NF >= 55."
-    },
-    {
-      "sigla": "ELO41926",
-      "nombre": "Laboratorio de Comunicaciones",
-      "semestre": 7,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO71525"],
-      "regla": "25% Pre-Informes + 25% Informes Finales + 40% Controles + 10% Apreciación. Req: Controles > 50."
-    },
-    {
-      "sigla": "ELO41626",
-      "nombre": "Laboratorio de Control Automático",
-      "semestre": 7,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO31225"],
-      "regla": "30% Controles + 70% Sesiones Evaluadas. Req: Ambos promedios >= 55."
-    },
-    {
-      "sigla": "ELO41726",
-      "nombre": "Laboratorio de Microcontroladores",
-      "semestre": 7,
-      "sct": 5,
-      "area": "electronica",
-      "prerrequisitos": ["ELO31425"],
-      "regla": "18% Quices + 42% Experiencias Evaluadas + 40% Certámenes. Req: Promedio Certámenes >= 40."
-    },
-    {
-      "sigla": "ELO42026",
-      "nombre": "Responsabilidad Social y Ética mediante Aprendizaje y Servicio",
-      "semestre": 7,
-      "sct": 0,
+      "sigla": "HUM10125",
+      "nombre": "Electivo Humanista / Sello I",
+      "semestre": 8,
+      "sct": 6,
       "area": "transversal",
       "prerrequisitos": [],
-      "regla": "Programa en actualización en SIGA (0 SCT asignados actualmente)."
+      "regla": "Evaluación según programa de Estudios Humanísticos. Nota mínima de aprobación: 55."
     },
-
     {
-      "sigla": "ELO-AE1",
-      "nombre": "Asignatura de Especialidad I",
+      "sigla": "ELO39025",
+      "nombre": "Práctica Industrial",
       "semestre": 8,
-      "sct": 0,
+      "sct": 6,
+      "area": "titulacion",
+      "prerrequisitos": ["ELO30825"],
+      "regla": "Evaluación de desempeño en empresa e informe final de práctica. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO32125",
+      "nombre": "Electivo de Especialidad III",
+      "semestre": 9,
+      "sct": 6,
       "area": "especialidad",
-      "prerrequisitos": [],
-      "regla": "Según programa del electivo de especialidad seleccionado (NF >= 55)."
-    },
-    {
-      "sigla": "ELO-AE2",
-      "nombre": "Asignatura de Especialidad II",
-      "semestre": 8,
-      "sct": 0,
-      "area": "especialidad",
-      "prerrequisitos": [],
-      "regla": "Según programa del electivo de especialidad seleccionado (NF >= 55)."
-    },
-    {
-      "sigla": "ELO42226",
-      "nombre": "Diseño de Equipos Electrónicos",
-      "semestre": 8,
-      "sct": 0,
-      "area": "electronica",
-      "prerrequisitos": ["ELO30525", "ELO31425"],
-      "regla": "Evaluación por hitos de proyecto y prototipo funcional (NF >= 55)."
-    },
-    {
-      "sigla": "IND73325",
-      "nombre": "Gestión de Proyectos",
-      "semestre": 8,
-      "sct": 4,
-      "area": "gestion",
-      "prerrequisitos": ["ICS70325", "IND73225"],
-      "regla": "50% Certámenes + 30% Informes + 20% Presentaciones. NF >= 55."
-    },
-    {
-      "sigla": "ELO42126",
-      "nombre": "Laboratorio Electrónica de Potencia",
-      "semestre": 8,
-      "sct": 5,
-      "area": "electronica",
       "prerrequisitos": ["ELO31125"],
-      "regla": "20% Preinformes + 80% Informes. (Sin nota mínima individual, NF >= 55)."
+      "regla": "Evaluación según programa del electivo de especialidad seleccionado. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "INF30625",
-      "nombre": "Optimización",
-      "semestre": 8,
-      "sct": 5,
-      "area": "informatica",
-      "prerrequisitos": ["MAT00225", "MAT061"],
-      "regla": "50% Controles + 50% Proyectos. Req: Ambos promedios >= 50."
-    },
-
-    {
-      "sigla": "ELO-AE3",
-      "nombre": "Asignatura de la Especialidad III",
+      "sigla": "ELO32225",
+      "nombre": "Electivo de Especialidad IV",
       "semestre": 9,
-      "sct": 0,
+      "sct": 6,
+      "area": "especialidad",
+      "prerrequisitos": ["ELO31225"],
+      "regla": "Evaluación según programa del electivo de especialidad seleccionado. Nota mínima de aprobación: 55."
+    },
+    {
+      "sigla": "ELO32325",
+      "nombre": "Electivo Libre / Complementario",
+      "semestre": 9,
+      "sct": 6,
       "area": "especialidad",
       "prerrequisitos": [],
-      "regla": "Según programa del electivo de especialidad seleccionado (NF >= 55)."
+      "regla": "Evaluación según programa de la asignatura complementaria elegida. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO-AE4",
-      "nombre": "Asignatura de la Especialidad IV",
+      "sigla": "HUM10225",
+      "nombre": "Electivo Humanista / Sello II",
       "semestre": 9,
-      "sct": 0,
-      "area": "especialidad",
+      "sct": 6,
+      "area": "transversal",
       "prerrequisitos": [],
-      "regla": "Según programa del electivo de especialidad seleccionado (NF >= 55)."
+      "regla": "Evaluación según programa de Estudios Humanísticos. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO-AE5",
-      "nombre": "Asignatura de la Especialidad V",
+      "sigla": "ELO39125",
+      "nombre": "Seminario de Titulación",
       "semestre": 9,
-      "sct": 0,
-      "area": "especialidad",
-      "prerrequisitos": [],
-      "regla": "Según programa del electivo de especialidad seleccionado (NF >= 55)."
-    },
-    {
-      "sigla": "ELO E1",
-      "nombre": "Electivo I",
-      "semestre": 9,
-      "sct": 0,
-      "area": "especialidad",
-      "prerrequisitos": [],
-      "regla": "Según programa de la asignatura electiva (NF >= 55)."
-    },
-    {
-      "sigla": "ICS70526",
-      "nombre": "Gestión de la Innovación",
-      "semestre": 9,
-      "sct": 3,
-      "area": "gestion",
-      "prerrequisitos": ["IND73325"],
-      "regla": "20% C1 + 30% C2 + 30% Análisis de Casos + 20% Presentación Prototipo. Req: Todos >= 55."
-    },
-    {
-      "sigla": "ELO52926",
-      "nombre": "Pre-Proyecto de Titulación",
-      "semestre": 9,
-      "sct": 0,
+      "sct": 6,
       "area": "titulacion",
-      "prerrequisitos": ["ELO42226"],
-      "regla": "Evaluación de propuesta formal y defensa ante comisión (NF >= 55)."
+      "prerrequisitos": ["ELO30825", "ELO31325"],
+      "regla": "Propuesta de memoria/proyecto de título, avances e informe escrito. Nota mínima de aprobación: 55."
     },
-
     {
-      "sigla": "ELO53326",
-      "nombre": "Actividad de Titulación",
+      "sigla": "ELO39525",
+      "nombre": "Práctica Profesional",
       "semestre": 10,
-      "sct": 0,
+      "sct": 8,
       "area": "titulacion",
-      "prerrequisitos": ["ELO52926"],
-      "regla": "Memoria escrita + Defensa pública de título (NF >= 55)."
+      "prerrequisitos": ["ELO39025"],
+      "regla": "Evaluación de desempeño profesional en empresa e informe final. Nota mínima de aprobación: 55."
     },
     {
-      "sigla": "ELO-AE6",
-      "nombre": "Asignatura de Especialidad VI",
+      "sigla": "ELO39925",
+      "nombre": "Memoria / Proyecto de Titulación",
       "semestre": 10,
-      "sct": 0,
-      "area": "especialidad",
-      "prerrequisitos": [],
-      "regla": "Según programa del electivo de especialidad seleccionado (NF >= 55)."
-    },
-    {
-      "sigla": "ELO VII",
-      "nombre": "Asignatura de Especialidad VII",
-      "semestre": 10,
-      "sct": 0,
-      "area": "especialidad",
-      "prerrequisitos": [],
-      "regla": "Según programa del electivo de especialidad seleccionado (NF >= 55)."
-    },
-    {
-      "sigla": "ELO E2",
-      "nombre": "Electivo II",
-      "semestre": 10,
-      "sct": 0,
-      "area": "especialidad",
-      "prerrequisitos": [],
-      "regla": "Según programa de la asignatura electiva (NF >= 55)."
-    },
-    {
-      "sigla": "ICS70626",
-      "nombre": "Gestión del Emprendimiento",
-      "semestre": 10,
-      "sct": 3,
-      "area": "gestion",
-      "prerrequisitos": ["ICS70526"],
-      "regla": "40% Certámenes + 60% Presentaciones Proyecto. Req: Ambos promedios >= 55."
+      "sct": 22,
+      "area": "titulacion",
+      "prerrequisitos": ["ELO39125"],
+      "regla": "Desarrollo de memoria/proyecto final, informe escrito y examen de título. Nota mínima de aprobación: 55."
     }
   ]
 }
